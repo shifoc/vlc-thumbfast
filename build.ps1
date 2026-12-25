@@ -16,7 +16,8 @@ Run gcc @flags -shared -s src/plugin.c build/libvlccore.a -static -o dist/files/
 Run gcc @flags -municode -mwindows -s -Iffmpeg/include src/helper.c src/decode.c @ffmpeg `
     -loleacc -lole32 -loleaut32 -lgdi32 -o dist/files/vlc-thumbfast.exe
 Copy-Item ffmpeg\bin\*.dll dist\files
-Copy-Item ffmpeg\LICENSE.txt dist\files\FFMPEG-LICENSE.txt
+# The LGPL v3 builds on the GPL v3, so both texts must be shipped.
+Get-Content ffmpeg\LICENSE.txt, licenses\GPL-3.0.txt | Set-Content dist\files\FFMPEG-LICENSE.txt
 Copy-Item install.ps1, Install.cmd, Uninstall.cmd, README.md, LICENSE, THIRD_PARTY_NOTICES.md dist
 if ($Test) {
     Run gcc @flags -municode -Iffmpeg/include tests/decode_test.c src/decode.c @ffmpeg -o build/decode_test.exe

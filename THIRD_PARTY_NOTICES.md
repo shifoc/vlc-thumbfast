@@ -1,15 +1,17 @@
 # Third-party software
 
-This repository contains no third-party code. The programs it builds use:
+This repository contains no third-party code. The programs it builds, and the release zips, use:
 
 ## FFmpeg
 
 Loaded as separate, unmodified DLLs (`avcodec`, `avformat`, `avutil`, `swscale`,
 `swresample`). You can replace them with your own compatible build.
 
-- License: GNU LGPL version 3 for the BtbN `lgpl-shared` build named in the README. The build
-  script copies its license text to `dist\files\FFMPEG-LICENSE.txt`.
-- Source: <https://ffmpeg.org> and <https://git.ffmpeg.org/ffmpeg.git>
+- License: GNU LGPL version 3 for the BtbN `lgpl-shared` build named in the README. The full
+  text is in `files\FFMPEG-LICENSE.txt` next to the DLLs.
+- Version in release 1.0.0: n8.1.4-49-gaa9f7a5289, build of 2026-12-25
+- Source of that version:
+  <https://github.com/FFmpeg/FFmpeg/tree/aa9f7a5289e6f597d472ac07999080a699975ce7>
 - Build scripts and bundled libraries: <https://github.com/BtbN/FFmpeg-Builds>
 
 ## VLC

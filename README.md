@@ -12,11 +12,11 @@ Hover VLC's seekbar and see the video at that point. Inspired by
 
 ## Install
 
-There is no ready-made download yet, so [build it](#building) first. Then:
-
-1. Close VLC.
-2. Run `dist\Install.cmd`. Keep the `dist` folder: `Uninstall.cmd` is in there too.
-3. Open VLC and hover the seekbar.
+1. Download the zip from the [latest release](https://github.com/shifoc/vlc-thumbfast/releases/latest)
+   and extract all of it. Or [build it yourself](#building).
+2. Close VLC.
+3. Run `Install.cmd`. Windows may warn you because the files are not signed.
+4. Open VLC and hover the seekbar.
 
 No administrator rights needed. The installer:
 
@@ -25,7 +25,7 @@ No administrator rights needed. The installer:
 - adds `thumbfast` to `extraintf` in `%APPDATA%\vlc\vlcrc`, keeping what is there. The
   previous file is saved as `vlcrc.before-thumbfast`.
 
-`Uninstall.cmd` undoes all three. If you reset VLC's preferences, run `Install.cmd` again.
+`Uninstall.cmd`, in the same folder, undoes all three. If you reset VLC's preferences, run `Install.cmd` again.
 
 ## Limits
 
@@ -55,7 +55,7 @@ variable `THUMBFAST_NO_GPU=1` if a graphics driver causes trouble.
 2. Get `ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip` from
    [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds/releases) and unpack it so that
    `ffmpeg\include`, `ffmpeg\lib` and `ffmpeg\bin` exist here.
-3. Run `powershell -ExecutionPolicy Bypass -File build.ps1`.
+3. Run `powershell -ExecutionPolicy Bypass -File build.ps1`. The result is in `dist\`.
 
 With `-Test`, `build\decode_test.exe <video>` is built too. It checks ten positions in a video
 and reports timing and any frame that is off.
