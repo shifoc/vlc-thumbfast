@@ -22,6 +22,8 @@ enum {
     BOX_W = 240, BOX_H = 160,    // largest thumbnail, in 96-DPI pixels
     TOOLTIP_ROOM = 48,           // space above the bar for VLC's own time tooltip
     SEEKBAR_H = 18,              // fixed in VLC 3 (SeekSlider, input_slider.cpp)
+    SEEKBAR_STEPS = 10000,       // the slider's range, same file
+    QT_HANDLE = 11,              // slider handle in Qt's "Windows" style, at 96 DPI
     TICK_NEAR = 15, TICK_FAR = 120, // ms between mouse checks
     SETTLE_MS = 90,              // pointer rest before decoding the exact frame
     IDLE_CLOSE_MS = 15000,       // release the video file after this long unused
@@ -334,11 +336,13 @@ static BOOL track(void) {
     if (!hovering) { hovering = TRUE; hover_from = request_id; }
     pointer_x = p.x < bar.x ? bar.x : p.x >= bar.x + bar.w ? bar.x + bar.w - 1 : p.x;
     if (popup_w) place();
-    // Same mapping as VLC's SeekSlider::getValueFromXPos. The handle is as
-    // long as the bar is high.
-    int handle = bar.bottom - bar.top;
+    // Same mapping as VLC's SeekSlider::getValueFromXPos, including its rounding.
+    // SeekStyle means to make the handle as long as the bar is high, but VLC asks
+    // for the length without naming the widget, so it gets Qt's default instead.
+    int handle = (int)(QT_HANDLE * scale);
     double ratio = (pointer_x - bar.x - handle / 2) / (double)(bar.w - handle);
-    request(fmin(1, fmax(0, ratio)), (int)(BOX_W * scale), (int)(BOX_H * scale));
+    ratio = round(fmin(1, fmax(0, ratio)) * SEEKBAR_STEPS) / SEEKBAR_STEPS;
+    request(ratio, (int)(BOX_W * scale), (int)(BOX_H * scale));
     return TRUE;
 }
 
