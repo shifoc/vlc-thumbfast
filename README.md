@@ -3,6 +3,8 @@
 Hover VLC's seekbar and see the video at that point. Inspired by
 [thumbfast](https://github.com/po5/thumbfast) for mpv. For 64-bit VLC 3 on Windows.
 
+![A thumbnail of 2:30 above the seekbar while the video plays at 0:05](docs/screenshot.png)
+
 - Works windowed and in fullscreen.
 - Thumbnails are made on demand. Nothing is generated ahead or written to disk.
 - The nearest keyframe shows first, then the exact frame once the pointer rests.
@@ -10,8 +12,10 @@ Hover VLC's seekbar and see the video at that point. Inspired by
 
 ## Install
 
+There is no ready-made download yet, so [build it](#building) first. Then:
+
 1. Close VLC.
-2. Run `Install.cmd` (from `dist\` if you built it yourself).
+2. Run `dist\Install.cmd`. Keep the `dist` folder: `Uninstall.cmd` is in there too.
 3. Open VLC and hover the seekbar.
 
 No administrator rights needed. The installer:
@@ -25,7 +29,7 @@ No administrator rights needed. The installer:
 
 ## Limits
 
-- Local and network-share files only. No streams, discs or audio.
+- Local files only. Network shares may work but are untested. No streams, discs or audio.
 - VLC's normal interface only, not custom skins.
 - VLC 3 only. VLC 4 has a different plugin interface.
 - The files are not code-signed.
@@ -56,4 +60,17 @@ variable `THUMBFAST_NO_GPU=1` if a graphics driver causes trouble.
 With `-Test`, `build\decode_test.exe <video>` is built too. It checks ten positions in a video
 and reports timing and any frame that is off.
 
-FFmpeg is included as unmodified DLLs under its own license (`FFMPEG-LICENSE.txt`).
+## Tested with
+
+VLC 3.0.24 on Windows 11, one monitor at 125% scaling. H.264, HEVC (8 and 10-bit, up to 4K), VP9,
+MPEG-2 and Xvid, in MKV, MP4, WebM, TS and AVI. Monitors with different scaling are untested.
+
+If something doesn't work, open an issue with your VLC and Windows versions, display scaling, and
+the video's format.
+
+## License
+
+[MIT](LICENSE). FFmpeg and VLC have their own licenses, see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Not affiliated with VideoLAN or with the mpv thumbfast project. No code from thumbfast is used.
