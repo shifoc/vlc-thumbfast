@@ -1,0 +1,8 @@
+LIBRARY libvlccore.dll
+EXPORTS
+playlist_CurrentInput
+input_GetItem
+input_item_GetURI
+vlc_object_release
+var_AddCallback
+var_DelCallback

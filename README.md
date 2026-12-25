@@ -1,0 +1,59 @@
+# vlc-thumbfast
+
+Hover VLC's seekbar and see the video at that point. Inspired by
+[thumbfast](https://github.com/po5/thumbfast) for mpv. For 64-bit VLC 3 on Windows.
+
+- Works windowed and in fullscreen.
+- Thumbnails are made on demand. Nothing is generated ahead or written to disk.
+- The nearest keyframe shows first, then the exact frame once the pointer rests.
+- Playback is never touched: decoding happens in a separate, lower-priority process.
+
+## Install
+
+1. Close VLC.
+2. Run `Install.cmd` (from `dist\` if you built it yourself).
+3. Open VLC and hover the seekbar.
+
+No administrator rights needed. The installer:
+
+- copies the files to `%LOCALAPPDATA%\vlc-thumbfast`,
+- adds that `plugin` folder to your user's `VLC_PLUGIN_PATH`,
+- adds `thumbfast` to `extraintf` in `%APPDATA%\vlc\vlcrc`, keeping what is there. The
+  previous file is saved as `vlcrc.before-thumbfast`.
+
+`Uninstall.cmd` undoes all three. If you reset VLC's preferences, run `Install.cmd` again.
+
+## Limits
+
+- Local and network-share files only. No streams, discs or audio.
+- VLC's normal interface only, not custom skins.
+- VLC 3 only. VLC 4 has a different plugin interface.
+- The files are not code-signed.
+
+## How it works
+
+| File | Role |
+| --- | --- |
+| `src/plugin.c` | Loaded by VLC. Starts the helper and tells it which file is playing. |
+| `src/helper.c` | Finds the seekbar, follows the mouse, shows the thumbnail. |
+| `src/decode.c` | Seeks and decodes with FFmpeg. Uses the GPU above 1200 lines. |
+
+The seekbar's exact position comes from VLC itself through MSAA, the interface screen
+readers use, so toolbar layout and display scaling don't matter. The helper exits when
+VLC does. If the helper fails, VLC carries on without thumbnails.
+
+Thumbnail size and timings are constants at the top of `src/helper.c`. Set the environment
+variable `THUMBFAST_NO_GPU=1` if a graphics driver causes trouble.
+
+## Building
+
+1. Put 64-bit MinGW `gcc` on PATH.
+2. Get `ffmpeg-n8.1-latest-win64-lgpl-shared-8.1.zip` from
+   [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds/releases) and unpack it so that
+   `ffmpeg\include`, `ffmpeg\lib` and `ffmpeg\bin` exist here.
+3. Run `powershell -ExecutionPolicy Bypass -File build.ps1`.
+
+With `-Test`, `build\decode_test.exe <video>` is built too. It checks ten positions in a video
+and reports timing and any frame that is off.
+
+FFmpeg is included as unmodified DLLs under its own license (`FFMPEG-LICENSE.txt`).
